@@ -31,24 +31,55 @@
     .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin:7px 0 8px;overflow:hidden;min-width:0}
     .result .card{border-color:#b7ead0}.cardTitle{display:flex;align-items:center;gap:7px;padding:12px 12px 8px;font-size:18px;font-weight:900}
     .rows{border-top:1px solid var(--line);margin:0 10px 10px;overflow:hidden}
-    .row{display:grid;grid-template-columns:1fr;align-items:center;gap:2px;min-height:58px;padding:7px 6px;border-bottom:1px solid var(--line);background:#fff}.row:last-child{border-bottom:0}
+    .row{display:grid;grid-template-columns:1fr;align-items:center;gap:2px;min-height:58px;padding:4px 6px;border-bottom:1px solid var(--line);background:#fff}.row:last-child{border-bottom:0}
     .label{font-size:15px;font-weight:900;line-height:1.15}.sub{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-left:0;margin-top:2px}
     .value{min-width:0;text-align:right;font-size:25px;line-height:1.1;font-weight:500;color:#111827;padding:4px 4px;border-radius:9px;white-space:nowrap}.value.input{color:var(--blue);font-weight:850}.value.selected{outline:2px solid #9ec3ff;background:#f3f7ff}
     .unit{font-size:12px;color:#4b5563;margin-left:3px}.result .value{color:#111827}.result .good{color:var(--green);font-weight:900}.badge{font-size:12px;border:1px solid currentColor;border-radius:7px;padding:2px 5px;margin-right:5px;vertical-align:middle}.warn{color:var(--red)!important}
-    .note{display:flex;justify-content:flex-end;gap:8px;color:#6b7280;font-size:11px;padding:0 12px 9px}.note span:first-child{display:none}
+    .note{display:flex;justify-content:flex-end;gap:8px;color:#6b7280;font-size:11px;padding:0 12px 9px}
     .keyboard{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#eef2f8;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px rgba(0,0,0,.08)}
     .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.key{height:45px;border:1px solid #d3d9e5;border-radius:11px;background:var(--key);font-size:25px;font-weight:850;color:#1f2937;box-shadow:inset 0 -2px 0 rgba(0,0,0,.05)}.key.blue{background:#eaf2ff;color:var(--blue)}.key.pink{background:#ffe7ef;color:#ce3d66}.key.yellow{background:#fff4d4;color:#9a6a00}.key:active{transform:translateY(1px);filter:brightness(.96)}
     .hint{display:none}
     .panel{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:80;display:none}.panel.show{display:block}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow:auto}.sheet h2{margin:0 0 12px}.listRow{display:grid;grid-template-columns:minmax(116px,1fr) auto;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:13px 0}.prodInfo{min-width:0;line-height:1.35}.prodName{font-size:17px;font-weight:900;line-height:1.2;word-break:break-word}.prodSelected{font-size:14px;color:var(--muted);font-weight:800;margin-top:3px}.prodDetail{font-size:14px;color:var(--muted);font-weight:800;line-height:1.35;margin-top:2px;white-space:nowrap}.prodBtns{display:grid;grid-template-columns:repeat(2,auto);gap:6px;justify-content:end}.mini{font-size:14px;color:var(--muted)}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:800}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.danger{color:var(--red)}input.hiddenInput{position:absolute;opacity:0;pointer-events:none;font-size:16px}.summaryGrid{display:grid;gap:10px}.summaryItem{border:1px solid var(--line);border-radius:12px;padding:12px}.summaryTitle{font-weight:900;font-size:18px}.summaryTime{font-size:24px;font-weight:900;color:var(--green)}
     @media (max-width:380px){:root{--kb:265px}.title{font-size:20px}.ver{display:none}.iconBtn{height:38px;min-width:38px}.main{padding:7px 8px 0}.tab{min-width:76px;font-size:16px;padding:9px 10px}.cardTitle{font-size:17px;padding:10px 10px 7px}.row{min-height:52px;padding:6px 4px}.label{font-size:14px}.value{font-size:22px}.key{height:42px;font-size:23px}.rows{margin:0 8px 8px}}
     @media (max-width:380px){.prodName{font-size:16px}.prodSelected,.prodDetail{font-size:13px}.prodBtns{gap:5px}.prodBtns .btn{padding:8px 10px}}
-    @media (min-width:560px){.toolbar .labelText{display:inline}.main{max-width:760px;margin:0 auto}.key{height:52px}}
+    @media (min-width:560px){:root{--kb:306px}.toolbar .labelText{display:inline}.main{max-width:760px;margin:0 auto}.key{height:52px}}
+    .modeLabel{display:block;font-size:11px;color:#cbd5e1;font-weight:700;margin-top:2px}
+    .modeOptions{display:grid;gap:8px;justify-items:start}
+    .reference{margin:0;padding:0 12px 5px;color:var(--muted);font-size:11px;line-height:1.3}
+    .result .value{padding-block:2px}
+    .value.input,.availabilityValue{white-space:normal;overflow-wrap:anywhere}
+    .summaryItem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+    .summaryAvailability{text-align:right}
+    .summaryAvailability .mini{font-size:12px;line-height:1.45}
+    @media(max-width:559px){
+      :root{--kb:242px}
+      .key{height:39px}
+      .keys{gap:6px}
+      .row{min-height:47px;padding:4px}
+      .result .value{font-size:clamp(17px,5.5vw,25px)}
+      .badge{font-size:10px;margin-right:3px}
+      .summaryTime{font-size:clamp(18px,5.5vw,24px)}
+    }
+    @media(max-width:380px) and (max-height:650px){
+      :root{--kb:216px}
+      header{height:54px}
+      .key{height:36px}
+      .keys{gap:4px}
+      .tabs{padding-block:3px}
+      .tab{padding-block:7px}
+      .row{min-height:39px;padding:2px 4px}
+      .label{font-size:12px}
+      .value,.result .value{font-size:19px;padding:1px 4px}
+      .cardTitle{padding:6px 10px;font-size:15px}
+      .rows{margin-bottom:4px}
+      .note{padding-bottom:3px}
+    }
 </style>
 </head>
 <body>
 <div class="app">
-  <header><button class="hamb iconBtn" id="menuBtn">☰</button><div class="title">生産完了予測 <span class="ver">v0.1.3</span></div><div class="toolbar"><button class="iconBtn" id="summaryBtn">▤ <span class="labelText">全体一覧</span></button><button class="iconBtn" id="settingsBtn">⚙</button></div></header>
-  <main class="main"><div class="tabs" id="tabs"></div><div class="dashboard"><section class="card"><div class="cardTitle">📋 入力</div><div class="rows" id="inputRows"></div></section><section class="result"><div class="card"><div class="cardTitle">✅ 計算結果</div><div class="rows" id="resultRows"></div><div class="note"><span>※ 残り個数 ×（CT ÷ 可動率）</span><span id="updatedAt">更新時刻：--:--:--</span></div></div></section></div></main>
+  <header><button class="hamb iconBtn" id="menuBtn" aria-label="メニュー">☰</button><div class="title">生産完了予測 <span class="ver">v0.2.0</span><span class="modeLabel" id="modeLabel"></span></div><div class="toolbar"><button class="iconBtn" id="summaryBtn">▤ <span class="labelText">全体一覧</span></button><button class="iconBtn" id="settingsBtn">⚙</button></div></header>
+  <main class="main"><div class="tabs" id="tabs"></div><div class="dashboard"><section class="card"><div class="cardTitle">📋 入力</div><div class="rows" id="inputRows"></div></section><section class="result"><div class="card"><div class="cardTitle">✅ 計算結果</div><div class="rows" id="resultRows"></div><div class="note" id="updatedAt">更新時刻：--:--:--</div><p class="reference" id="reference" hidden>登録CTによる参考値</p></div></section></div></main>
 </div>
 <div class="keyboard"><div class="keys" id="keys"></div><div class="hint" id="hint">入力したい行をタップしてください</div></div>
 <div class="panel" id="panel"><div class="sheet" id="sheet"></div></div><input class="hiddenInput" id="hidden" inputmode="none" readonly>
@@ -56,9 +87,21 @@
 (() => {
   const LS='finish_predictor_v02';
   const keys=['/',':','.','今','7','8','9','C','4','5','6','BS','1','2','3','決定','0','00','←','→'];
+  const modes={forecast:'生産完了予測モード',availability:'可動率等計算モード'};
+  const inputKeys=['daily','done','start','time'];
+  const isTime=key=>key==='start'||key==='time';
   let state=load(); let active=0; let selected='daily'; let cursor=null;
-  function load(){try{return JSON.parse(localStorage.getItem(LS))||def()}catch{return def()}}
-  function def(){return{products:[{name:'製品A',daily:'3600',done:'980',time:'12:52',ct:'13.0',rate:'90'},{name:'製品B',daily:'2600',done:'421',time:'12:52',ct:'23.0',rate:'90'}]}}
+  function load(){
+    try{
+      const stored=JSON.parse(localStorage.getItem(LS));
+      if(stored?.products?.length){
+        return {...stored,mode:stored.mode==='availability'?'availability':'forecast',
+          products:stored.products.map(product=>({...product,start:product.start??''}))};
+      }
+    }catch{}
+    return def();
+  }
+  function def(){return{mode:'forecast',products:[{name:'製品A',daily:'3600',done:'980',start:'',time:'12:52',ct:'13.0',rate:'90'},{name:'製品B',daily:'2600',done:'421',start:'',time:'12:52',ct:'23.0',rate:'90'}]}}
   function save(){localStorage.setItem(LS,JSON.stringify(state))}
   const $=id=>document.getElementById(id); const p=()=>state.products[active];
   function pad(n){return String(n).padStart(2,'0')} function nowStr(){const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`}
@@ -66,21 +109,90 @@
   function fmtNum(v,d=0){return Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:d})}
   function parseTime(s){const m=String(s).match(/(\d{1,2})[:：](\d{1,2})/); if(!m)return null; let h=+m[1],min=+m[2]; if(h>47||min>59)return null; return {h,min,total:h*60+min}}
   function calc(prod){const daily=cleanNum(prod.daily), done=cleanNum(prod.done), ct=cleanNum(prod.ct), rate=cleanNum(prod.rate)/100, t=parseTime(prod.time); const remain=Math.max(0,daily-done); if(!ct||!rate||!t)return null; const sec=remain*(ct/rate); const mins=Math.round(sec/60); const total=t.total+mins; const days=Math.floor(total/1440); const hm=total%1440; return{remain, hours:sec/3600, days, end:`${pad(Math.floor(hm/60))}:${pad(hm%60)}`}}
+  function availabilityTime(value){
+    const match=String(value??'').match(/^(?:(\d{4})[/-](\d{1,2})[/-](\d{1,2})[ T/])?(\d{1,2})[:：](\d{1,2})$/);
+    if(!match)return null;
+    const [,year,month,day,hour,minute]=match;
+    if(+hour>47||+minute>59)return null;
+    const seconds=(+hour*60 + +minute)*60;
+    if(!year)return {seconds,day:null};
+    const date=new Date(Date.UTC(+year,+month-1,+day));
+    if(date.getUTCFullYear()!==+year||date.getUTCMonth()!==+month-1||date.getUTCDate()!==+day)return null;
+    return {seconds,day:date.getTime()/1000};
+  }
+  function calcAvailability(prod){
+    const start=availabilityTime(prod.start), end=availabilityTime(prod.time);
+    const done=Number(prod.done), ct=Number(prod.ct);
+    if(!start||!end||!/^\d+$/.test(String(prod.done))||!Number.isFinite(done)||!Number.isFinite(ct)||ct<=0)return null;
+    const bothDated=start.day!==null&&end.day!==null;
+    let actual=end.seconds-start.seconds;
+    if(bothDated)actual+=end.day-start.day;
+    else if(actual<0)actual+=Math.ceil(-actual/86400)*86400;
+    const theoretical=done*ct;
+    if(actual<0||!Number.isFinite(theoretical))return null;
+    return {theoretical,actual,difference:actual-theoretical,rate:actual>0?theoretical/actual*100:null};
+  }
+  function duration(seconds){
+    if(seconds==null)return '—';
+    const minutes=Math.round(Math.abs(seconds)/60);
+    return `${seconds<0?'−':''}${Math.floor(minutes/60)}時間${pad(minutes%60)}分`;
+  }
+  function availabilityRate(rate){return Number.isFinite(rate)?fmtNum(rate,1)+'%':'—'}
+  function renderAvailability(){
+    const result=calcAvailability(p());
+    const rows=[
+      ['理論所要時間',duration(result?.theoretical)],
+      ['実際の所要時間',duration(result?.actual)],
+      ['時間差異',duration(result?.difference)],
+      ['現在の可動率',availabilityRate(result?.rate),'good']
+    ];
+    $('resultRows').innerHTML=rows.map(([label,value,style=''])=>
+      `<div class="row"><div class="label">${label}</div><div class="value availabilityValue ${style}">${value}</div></div>`
+    ).join('');
+  }
   function dayLabel(d){return d===0?'今日':d===1?'翌日':`${d}日後`}
-  function render(){renderTabs(); renderRows(); renderKeys(); save(); $('updatedAt').textContent='更新時刻：'+new Date().toLocaleTimeString('ja-JP',{hour12:false})}
-  function renderTabs(){const box=$('tabs');box.innerHTML='';state.products.forEach((x,i)=>{const b=document.createElement('button');b.className='tab '+(i===active?'active':'');b.textContent=x.name;b.onclick=()=>{active=i;selected='daily';render()};box.appendChild(b)})}
+  function render(){renderTabs(); renderRows(); renderKeys(); save(); $('modeLabel').textContent=modes[state.mode]; $('reference').hidden=state.mode!=='availability'; $('updatedAt').textContent='更新時刻：'+new Date().toLocaleTimeString('ja-JP',{hour12:false})}
+  function renderTabs(){const box=$('tabs');box.innerHTML='';state.products.forEach((x,i)=>{const b=document.createElement('button');b.className='tab '+(i===active?'active':'');b.textContent=x.name;b.onclick=()=>{active=i;selected='daily';cursor=null;render()};box.appendChild(b)})}
   function row(key,label,unit,sub=''){let v=p()[key]??''; return `<div class="row" data-key="${key}"><div class="label">${label}${sub?`<span class="sub">${sub}</span>`:''}</div><div class="value input ${selected===key?'selected':''}">${escapeHtml(displayVal(key,v))}<span class="unit">${unit}</span></div></div>`}
   function displayVal(k,v){if(['daily','done'].includes(k))return v===''?'':fmtNum(cleanNum(v)); return v}
-  function renderRows(){ $('inputRows').innerHTML=row('daily','日産数','個')+row('done','現在の出来高','個')+row('time','現在の時刻',''); document.querySelectorAll('.row[data-key]').forEach(r=>r.onclick=()=>{selected=r.dataset.key;cursor=null;render()}); const c=calc(p()); if(!c){$('resultRows').innerHTML='<div class="row"><div class="label">入力待ち</div><div class="value">--</div></div>';return} const warn=c.days>=2?' warn':''; $('resultRows').innerHTML=`<div class="row"><div class="label">所要時間</div><div class="value good">${fmtNum(c.hours,1)}<span class="unit">時間</span></div></div><div class="row"><div class="label">終了予定時刻</div><div class="value good${warn}"><span class="badge">${dayLabel(c.days)}</span>${c.end}</div></div><div class="row"><div class="label">残り個数</div><div class="value">${fmtNum(c.remain)}<span class="unit">個</span></div></div>` }
-  function renderKeys(){const box=$('keys');box.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.className='key'; if(k==='今')b.classList.add('blue'); if(k==='C')b.classList.add('pink'); if(k==='BS')b.classList.add('yellow'); b.textContent=k; b.onclick=()=>press(k); box.appendChild(b)}); $('hint').textContent= selected==='time'?'時刻：今で現在時刻、←→でカーソル移動、BSで削除':'数値：数字・.で入力、Cでクリア、決定で選択解除'}
-  function press(k){let v=String(p()[selected]??''); if(k==='決定'){selected=null;cursor=null;render();return} if(!selected){return} if(k==='C'){p()[selected]='';cursor=null;render();return} if(k==='今'){ if(selected==='time'){p()[selected]=nowStr(); cursor=null; render()} return} if(k==='←'||k==='→'){ if(cursor===null)cursor=v.length; cursor += k==='←'?-1:1; cursor=Math.max(0,Math.min(v.length,cursor)); flashCursor(v); return} if(k==='BS'){ if(cursor===null)cursor=v.length; if(cursor>0){v=v.slice(0,cursor-1)+v.slice(cursor);cursor--} p()[selected]=v; render(); return} if(!allowed(k))return; if(cursor===null)cursor=v.length; v=v.slice(0,cursor)+k+v.slice(cursor);cursor+=k.length; p()[selected]=normalize(selected,v); render()}
-  function allowed(k){ if(['daily','done'].includes(selected))return /^\d+$/.test(k); if(selected==='ct'||selected==='rate')return /^\d+$/.test(k)||k==='.'; if(selected==='time')return /^\d+$/.test(k)||k===':'||k==='/'; return false}
-  function normalize(key,v){ if(['daily','done'].includes(key))return v.replace(/\D/g,'').slice(0,7); if(['ct','rate'].includes(key))return v.replace(/[^\d.]/g,'').replace(/(\..*)\./g,'$1').slice(0,6); if(key==='time')return v.replace(/[：]/g,':').replace(/[^\d:/]/g,'').slice(0,16); return v}
-  function flashCursor(v){render(); const el=document.querySelector('.value.selected'); if(!el)return; const i=cursor??v.length; const raw=String(p()[selected]??''); el.innerHTML=escapeHtml(raw.slice(0,i))+'<span style="border-left:2px solid #2f6eea"></span>'+escapeHtml(raw.slice(i))}
-  function addProduct(){state.products.push({name:'製品'+String.fromCharCode(65+state.products.length),daily:'',done:'',time:nowStr(),ct:'',rate:'90'});active=state.products.length-1;selected='daily';render()}
+  function renderRows(){ $('inputRows').innerHTML=row('daily','日産数','個')+row('done','現在の出来高','個')+row('start','開始時刻','')+row('time','現在の時刻',''); document.querySelectorAll('.row[data-key]').forEach(r=>r.onclick=()=>{if(selected===r.dataset.key){cursor=String(p()[selected]??'').length;flashCursor();return} selected=r.dataset.key;cursor=null;render()}); if(state.mode==='availability'){renderAvailability();return} const c=calc(p()); if(!c){$('resultRows').innerHTML='<div class="row"><div class="label">入力待ち</div><div class="value">--</div></div>';return} const warn=c.days>=2?' warn':''; $('resultRows').innerHTML=`<div class="row"><div class="label">所要時間</div><div class="value good">${fmtNum(c.hours,1)}<span class="unit">時間</span></div></div><div class="row"><div class="label">終了予定時刻</div><div class="value good${warn}"><span class="badge">${dayLabel(c.days)}</span>${c.end}</div></div><div class="row"><div class="label">残り個数</div><div class="value">${fmtNum(c.remain)}<span class="unit">個</span></div></div>` }
+  function renderKeys(){const box=$('keys');box.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.className='key'; if(k==='今')b.classList.add('blue'); if(k==='C')b.classList.add('pink'); if(k==='BS')b.classList.add('yellow'); b.textContent=k; b.onclick=()=>press(k); box.appendChild(b)}); $('hint').textContent= isTime(selected)?'時刻：今で現在時刻、←→でカーソル移動、BSで削除':'数値：数字・.で入力、Cでクリア、決定で選択解除'}
+  function press(k){let v=String(p()[selected]??''); if(k==='決定'){selected=null;cursor=null;render();return} if(!selected){return} if(k==='C'){p()[selected]='';cursor=null;render();return} if(k==='今'){ if(isTime(selected)){p()[selected]=nowStr(); cursor=null; render()} return} if(k==='←'||k==='→'){ const direction=k==='←'?-1:1;
+      const position=cursor??v.length;
+      if(cursor===null||position+direction<0||position+direction>v.length){
+        const next=inputKeys[inputKeys.indexOf(selected)+direction];
+        if(next){selected=next;cursor=null;render();return}
+      }
+      cursor=Math.max(0,Math.min(v.length,position+direction));
+      flashCursor();return} if(k==='BS'){ if(cursor===null)cursor=v.length; if(cursor>0){v=v.slice(0,cursor-1)+v.slice(cursor);cursor--} p()[selected]=v; render(); return} if(!allowed(k))return; if(cursor===null)cursor=v.length; v=v.slice(0,cursor)+k+v.slice(cursor);p()[selected]=normalize(selected,v);cursor=Math.min(cursor+k.length,p()[selected].length);render()}
+  function allowed(k){ if(['daily','done'].includes(selected))return /^\d+$/.test(k); if(selected==='ct'||selected==='rate')return /^\d+$/.test(k)||k==='.'; if(isTime(selected))return /^\d+$/.test(k)||k===':'||k==='/'; return false}
+  function normalize(key,v){ if(['daily','done'].includes(key))return v.replace(/\D/g,'').slice(0,7); if(['ct','rate'].includes(key))return v.replace(/[^\d.]/g,'').replace(/(\..*)\./g,'$1').slice(0,6); if(isTime(key))return v.replace(/[：]/g,':').replace(/[^\d:/ T-]/g,'').slice(0,16); return v}
+  function flashCursor(){render(); const el=document.querySelector('.value.selected'); if(!el)return; const raw=String(p()[selected]??''); const i=cursor??raw.length; el.innerHTML=escapeHtml(raw.slice(0,i))+'<span style="border-left:2px solid #2f6eea"></span>'+escapeHtml(raw.slice(i))}
+  function addProduct(){state.products.push({name:'製品'+String.fromCharCode(65+state.products.length),daily:'',done:'',start:'',time:nowStr(),ct:'',rate:'90'});active=state.products.length-1;selected='daily';cursor=null;render()}
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
   function openSheet(html){$('sheet').innerHTML=html;$('panel').classList.add('show')} $('panel').onclick=e=>{if(e.target.id==='panel')$('panel').classList.remove('show')}
-  $('summaryBtn').onclick=()=>{let html='<h2>全体一覧</h2><div class="summaryGrid">';state.products.forEach((x,i)=>{const c=calc(x);html+=`<div class="summaryItem"><div class="summaryTitle">${escapeHtml(x.name)}</div><div class="mini">残り ${c?fmtNum(c.remain):'--'} 個</div><div class="summaryTime ${c&&c.days>=2?'warn':''}">${c?dayLabel(c.days)+' '+c.end:'--'}</div></div>`});html+='</div><p><button class="btn primary" onclick="document.getElementById(\'panel\').classList.remove(\'show\')">閉じる</button></p>';openSheet(html)};
+  $('summaryBtn').onclick=()=>{
+    let html='<h2>全体一覧</h2><div class="summaryGrid">';
+    state.products.forEach(product=>{
+      const forecast=calc(product), result=calcAvailability(product);
+      html+=`<div class="summaryItem">
+        <div>
+          <div class="summaryTitle">${escapeHtml(product.name)}</div>
+          <div class="mini">残り ${forecast?fmtNum(forecast.remain):'--'} 個</div>
+          <div class="summaryTime ${forecast?.days>=2?'warn':''}">${forecast?dayLabel(forecast.days)+' '+forecast.end:'--'}</div>
+        </div>
+        <div class="summaryAvailability">
+          <div class="mini">現在の可動率</div>
+          <div class="summaryTime">${availabilityRate(result?.rate)}</div>
+          <div class="mini">理論時間 ${duration(result?.theoretical)}</div>
+          <div class="mini">実際の時間 ${duration(result?.actual)}</div>
+          <div class="mini">時間差異 ${duration(result?.difference)}</div>
+        </div>
+      </div>`;
+    });
+    openSheet(html+'</div><p class="mini">可動率等は登録CTに基づく参考値です。</p><p><button class="btn primary" id="closeSummary">閉じる</button></p>');
+    $('closeSummary').onclick=()=>$('panel').classList.remove('show');
+  };
   function openSettings(){
     let html='<h2>製品設定</h2><p class="mini">製品名・CT・可動率はここで設定します。変更後もこの画面は開いたままにします。</p>';
     state.products.forEach((x,i)=>{
@@ -89,8 +201,8 @@
         <div class="prodInfo">
           <div class="prodName">${escapeHtml(x.name)}</div>
           ${activeMark}
-          <div class="prodDetail">CT ${x.ct||'--'}秒</div>
-          <div class="prodDetail">可動率 ${x.rate||'--'}%</div>
+          <div class="prodDetail">CT ${escapeHtml(x.ct||'--')}秒</div>
+          <div class="prodDetail">可動率 ${escapeHtml(x.rate||'--')}%</div>
         </div>
         <div class="prodBtns">
           <button class="btn" data-select="${i}">選択</button>
@@ -103,7 +215,7 @@
     html+='<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="addProdBtn">製品を追加（＋追加）</button><button class="btn" id="exportBtn">JSON保存</button><button class="btn" id="importBtn">JSON復元</button></p><p><button class="btn danger" id="delBtn">現在の製品を削除</button> <button class="btn primary" id="closeBtn">閉じる</button></p>';
     openSheet(html);
 
-    document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{active=+b.dataset.select;selected='daily';render();openSettings()});
+    document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{active=+b.dataset.select;selected='daily';cursor=null;render();openSettings()});
     document.querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>{
       const i=+b.dataset.name;
       const n=prompt('製品名',state.products[i].name);
@@ -127,6 +239,7 @@
       state.products.splice(active,1);
       active=Math.max(0,active-1);
       selected='daily';
+      cursor=null;
       render();
       openSettings();
     };
@@ -135,7 +248,7 @@
   }
 
   function exportJson(){
-    const data={app:'production_finish_predictor',version:'0.1.3',exportedAt:new Date().toISOString(),state};
+    const data={app:'production_finish_predictor',version:'0.2.0',exportedAt:new Date().toISOString(),state};
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
@@ -157,17 +270,23 @@
       reader.onload=()=>{
         try{
           const data=JSON.parse(reader.result);
-          const imported=data.state||data;
-          if(!imported.products || !Array.isArray(imported.products))throw new Error('productsが見つかりません');
-          state.products=imported.products.map((x,i)=>({
-            name:String(x.name||`製品${String.fromCharCode(65+i)}`),
-            daily:normalize('daily',String(x.daily??'')),
-            done:normalize('daily',String(x.done??'')),
-            time:normalize('time',String(x.time||nowStr())),
-            ct:normalize('ct',String(x.ct??'')),
-            rate:normalize('rate',String(x.rate||'90'))
-          }));
-          if(state.products.length===0)throw new Error('製品がありません');
+          const imported=data?.state??data;
+          if(!Array.isArray(imported?.products)||!imported.products.length)throw new Error('製品がありません');
+          if(imported.mode!==undefined&&!['forecast','availability'].includes(imported.mode))throw new Error('表示モードが無効です');
+          const products=imported.products.map(x=>{
+            if(typeof x?.name!=='string'||!x.name.trim())throw new Error('製品名が無効です');
+            const product={name:x.name};
+            const formats={daily:/^\d*$/,done:/^\d*$/,start:/^[\d:：/ T-]*$/,time:/^[\d:：/ T-]*$/,ct:/^\d*\.?\d*$/,rate:/^\d*\.?\d*$/};
+            for(const [key,format] of Object.entries(formats)){
+              const value=x[key]??(key==='rate'?'90':'');
+              if(!['string','number'].includes(typeof value)||!format.test(String(value)))throw new Error('製品の入力値が無効です');
+              product[key]=String(value);
+            }
+            return product;
+          });
+          const restored={products,mode:imported.mode??'forecast'};
+          localStorage.setItem(LS,JSON.stringify(restored));
+          state=restored;
           active=0; selected='daily'; cursor=null;
           render();
           openSettings();
@@ -181,7 +300,20 @@
     input.click();
   }
   $('settingsBtn').onclick=openSettings;
-  $('menuBtn').onclick=()=>openSheet('<h2>メニュー</h2><p>生産完了予測 v0.1.3</p><p class="mini">日産数・出来高・時刻から、残り個数、所要時間、終了予定を計算します。</p><button class="btn primary" onclick="document.getElementById(\'panel\').classList.remove(\'show\')">閉じる</button>')
+  $('menuBtn').onclick=()=>{
+    const options=Object.entries(modes).map(([mode,label])=>{
+      const current=mode===state.mode;
+      return `<button class="btn ${current?'primary':''}" data-mode="${mode}" aria-pressed="${current}">${label}</button>`;
+    }).join('');
+    openSheet(`<h2>メニュー</h2><p>生産完了予測 v0.2.0</p><div class="modeOptions">${options}</div><p class="mini">日産数・出来高・時刻から、残り個数、所要時間、終了予定を計算します。</p><button class="btn" id="closeMenu">閉じる</button>`);
+    const close=()=>$('panel').classList.remove('show');
+    $('closeMenu').onclick=close;
+    $('sheet').querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+      state.mode=button.dataset.mode;
+      render();
+      close();
+    });
+  };
   if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   render();
 })();
